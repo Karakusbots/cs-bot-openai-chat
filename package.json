@@ -1,0 +1,16 @@
+{
+  "name": "cs-bot-openai-chat",
+  "version": "1.0.0",
+  "main": "index-openai.js",
+  "scripts": {
+    "start": "node index-openai.js",
+    "dev": "nodemon index-openai.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "uuid": "^9.0.0",
+    "openai": "^4.0.0",
+    "cors": "^2.8.5"
+  }
+}

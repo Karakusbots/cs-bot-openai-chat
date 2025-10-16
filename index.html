@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kundenservice-Bot Chat</title>
+<style>
+body { font-family: Arial; background: #f2f2f2; display:flex; flex-direction:column; align-items:center; padding:20px;}
+#chat { width:100%; max-width:400px; height:500px; background:white; border-radius:10px; padding:10px; overflow-y:auto; display:flex; flex-direction:column;}
+.message { padding:8px 12px; margin:4px; border-radius:20px; max-width:80%; }
+.user { align-self:flex-end; background:#007bff; color:white;}
+.bot { align-self:flex-start; background:#e0e0e0;}
+#inputBox { width:100%; max-width:400px; display:flex; margin-top:10px; }
+#inputBox input { flex:1; padding:10px; border-radius:20px; border:1px solid #ccc; }
+#inputBox button { padding:10px 20px; border:none; background:#007bff; color:white; border-radius:20px; margin-left:5px; }
+</style>
+</head>
+<body>
+<h2>Kundenservice-Bot</h2>
+<div id="chat"></div>
+<div id="inputBox">
+<input id="msgInput" placeholder="Schreibe eine Nachricht..." />
+<button onclick="sendMessage()">Senden</button>
+</div>
+<script>
+const chat = document.getElementById('chat');
+const input = document.getElementById('msgInput');
+const BOT_URL = window.BOT_URL || 'https://DEINE_RENDER_URL/webhook/message';
+
+function addMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.className = 'message ' + sender;
+    msg.textContent = text;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    input.value = '';
+    try {
+        const res = await fetch(BOT_URL, {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({ text })
+        });
+        const data = await res.json();
+        addMessage(data.reply_text || 'Keine Antwort', 'bot');
+    } catch(e) {
+        addMessage('Fehler beim Bot', 'bot');
+        console.error(e);
+    }
+}
+</script>
+</body>
+</html>
